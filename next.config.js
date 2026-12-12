@@ -4,6 +4,7 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/webp"],
+    qualities: [75, 85],
     remotePatterns: [
       { protocol: "https", hostname: "avatars.githubusercontent.com" },
     ],

@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
       from: `"Portfolio Contact" <${EMAIL_USER}>`,
       to: EMAIL_TO,
       replyTo: email,
-      subject: `Portfolio contact from ${name}`,
+      subject: `Portfolio contact from ${name.replace(/[\r\n]+/g, " ")}`,
       text: `From: ${name} <${email}>\n\n${message}`,
       html: `
         <p><strong>From:</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>

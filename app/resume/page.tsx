@@ -1,6 +1,8 @@
 import { ArrowLeft, Download } from "lucide-react";
 import Link from "next/link";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = { title: "Resume" };
 export default function ResumePage() {
   return (
     <div className="flex min-h-screen flex-col bg-[#0a0f0d]">

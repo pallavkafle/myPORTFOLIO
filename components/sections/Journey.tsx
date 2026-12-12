@@ -82,7 +82,7 @@ export default function Journey() {
           className="absolute top-[24px] left-10 right-10 h-px bg-emerald-400" 
         />
         
-        <div className="grid grid-cols-3 gap-12">
+        <div className="grid gap-12" style={{ gridTemplateColumns: `repeat(${journeyItems.length}, minmax(0, 1fr))` }}>
           {journeyItems.map((item, index) => (
             <motion.div
               key={item.id}
