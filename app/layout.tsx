@@ -16,7 +16,7 @@ const SITE_URL = "https://pallavkafle.com.np";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Pallav Kafle — MERN Developer & AI Enthusiast",
+    default: "Pallav Kafle | MERN Developer & AI Enthusiast",
     template: "%s · Pallav Kafle",
   },
   description:
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Pallav Kafle",
-    title: "Pallav Kafle — MERN Developer & AI Enthusiast",
+    title: "Pallav Kafle | MERN Developer & AI Enthusiast",
     description:
       "Computer Engineering student at Himalaya College of Engineering building full stack and AI-powered applications.",
     url: SITE_URL,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pallav Kafle — MERN Developer & AI Enthusiast",
+    title: "Pallav Kafle | MERN Developer & AI Enthusiast",
     description:
       "Computer Engineering student at Himalaya College of Engineering building full stack and AI-powered applications.",
     images: ["/og-image.png"],
