@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { projects, type Project, type ProjectFeature } from "@/lib/data/projects";
@@ -131,7 +132,7 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
 
   return (
     <motion.div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-3 sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-3 sm:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -181,15 +182,12 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
 
               {tab === "build" ? (
                 <div className="space-y-6">
-                  <ul className="grid gap-3">
+                  <ul className="divide-y divide-slate-700/60 border-y border-slate-700/60">
                     {project.features.map((f) => (
-                      <li key={f.name} className="rounded-2xl border border-slate-400/20 bg-white/[0.03] p-4">
-                        <div className="mb-1 flex items-center justify-between gap-3">
-                          <h4 className="font-medium text-text">{f.name}</h4>
-                          <span className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${statusStyle[f.status]}`}>{f.status}</span>
-                        </div>
-                        <p className="text-sm text-slate-300">{f.what}</p>
-                        <p className="mt-1 text-sm text-slate-300"><span className="text-slate-300">How:</span> {f.how}</p>
+                      <li key={f.name} className="py-4">
+                        <h4 className="font-semibold text-slate-50">{f.name}</h4>
+                        <p className="mt-1 text-sm leading-relaxed text-slate-300">{f.what}</p>
+                        <p className="mt-1 text-sm italic text-slate-400">How: {f.how}</p>
                       </li>
                     ))}
                   </ul>
@@ -288,6 +286,8 @@ function Row({ project, index, onOpen }: { project: Project; index: number; onOp
 
 export default function Projects() {
   const [active, setActive] = useState<Project | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const close = useCallback(() => setActive(null), []);
   const visible = projects.filter((p) => p.visible);
   const words = ["Zero", "One", "Two", "Three", "Four", "Five", "Six"];
@@ -307,7 +307,7 @@ export default function Projects() {
           ))}
         </div>
       </div>
-      <AnimatePresence>{active && <Modal key={active.slug} project={active} onClose={close} />}</AnimatePresence>
+      {mounted && createPortal(<AnimatePresence>{active && <Modal key={active.slug} project={active} onClose={close} />}</AnimatePresence>, document.body)}
     </section>
   );
 }
