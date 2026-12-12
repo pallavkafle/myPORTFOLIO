@@ -1,4 +1,4 @@
-﻿# Content TODO
+# Content TODO
 
 This file lists every empty image path and URL that needs to be filled in before the portfolio is 100% complete.
 
@@ -11,7 +11,7 @@ This file lists every empty image path and URL that needs to be filled in before
 - [ ] Screenshot 2 (`images[1]`)
 - [ ] Screenshot 3 (`images[2]`)
 
-### TaskSathi
+### TaskSight
 - [ ] `repo` URL (GitHub)
 - [ ] `liveDemo` URL
 - [ ] Screenshot 1 (`images[0]`)

@@ -32,7 +32,7 @@ export default function About() {
             </div>
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-white/50">Currently Building</p>
-              <p className="text-sm text-emerald-400">TaskSathi</p>
+              <p className="text-sm text-emerald-400">TaskSight</p>
             </div>
           </div>
         </motion.div>
@@ -49,7 +49,7 @@ export default function About() {
             I&apos;m a computer engineering student at Himalaya College of Engineering in Kathmandu. I chose this field because technology fascinates me, and I enjoy making things.
           </p>
           <p>
-            I started with the MERN stack because it let me build a whole app alone. On TrailMind and ShapeLogic I worked mostly on the backend and getting things deployed. TaskSathi is where I&apos;m learning to build AI features carefully.
+            I started with the MERN stack because it let me build a whole app alone. On TrailMind and ShapeLogic I worked mostly on the backend and getting things deployed. TaskSight is where I&apos;m learning to build AI features carefully.
           </p>
           <p>
             Away from the screen I trek, bike and listen to music. I&apos;ve walked to Annapurna Base Camp and Shey Phoksundo.
