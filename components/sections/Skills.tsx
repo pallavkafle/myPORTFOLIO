@@ -1,119 +1,124 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { skillGroups } from "@/lib/data/skills";
 import { projects } from "@/lib/data/projects";
 
+function usedIn(skill: string, extra: string[] = []) {
+  const fromProjects = projects.filter((p) => p.visible && p.skillsUsed.includes(skill)).map((p) => p.title);
+  return [...fromProjects, ...extra];
+}
+
 export default function Skills() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHoverable, setIsHoverable] = useState(false);
-  const [activeSkill, setActiveSkill] = useState<string | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [groupIndex, setGroupIndex] = useState(0);
+  const [skillIndex, setSkillIndex] = useState(0);
+  const paneRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setIsHoverable(finePointer && !reducedMotion);
-    // Default center position
-    if (containerRef.current) {
-      const rect = containerRef.current.getBoundingClientRect();
-      setMousePosition({ x: rect.width / 2, y: rect.height / 2 });
-    }
-  }, []);
+  const group = skillGroups[groupIndex];
+  const skill = group.items[skillIndex] ?? group.items[0];
+  const places = usedIn(skill.name, skill.extra);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isHoverable || !containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  const selectGroup = (i: number) => {
+    setGroupIndex(i);
+    setSkillIndex(0);
   };
 
-  const handleMouseLeave = () => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setMousePosition({ x: rect.width / 2, y: rect.height / 2 });
-    setActiveSkill(null);
+  // Soft light that follows the cursor. Uses CSS variables, so React does not re-render.
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = paneRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
-
-  const getProjectsForSkill = (skill: string) => {
-    return projects
-      .filter((p) => p.visible && p.skillsUsed.includes(skill))
-      .map((p) => p.title);
-  };
-
-  // Renders the grid. If isSpotlight, it renders the fully opaque version.
-  const SkillGrid = ({ isSpotlight = false }: { isSpotlight?: boolean }) => (
-    <div className={`grid gap-x-12 gap-y-16 md:grid-cols-2 ${isSpotlight ? "pointer-events-none text-white" : "text-white/40"}`}>
-      {skillGroups.map((group) => (
-        <div key={group.category} className="space-y-4">
-          <h3 className={`font-mono text-xs uppercase tracking-widest ${isSpotlight ? "text-emerald-400" : "text-emerald-400/40"}`}>
-            {group.category}
-          </h3>
-          <div className="flex flex-col gap-3">
-            {group.items.map((skill) => (
-              <div 
-                key={skill} 
-                className="group flex items-center justify-between border-b border-white/5 pb-3"
-                onMouseEnter={() => setActiveSkill(skill)}
-              >
-                <span className="font-serif text-[28px] leading-tight md:text-[32px] lg:text-[40px]">{skill}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
 
   return (
     <section id="skills" className="relative z-10 px-5 py-16 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-          <SectionHeading
-            label="Skills"
-            title={<span className="text-text">What I build <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">with.</span></span>}
-            subtitle="Grouped by what I used them for."
-          />
-        </motion.div>
+        <SectionHeading
+          label="Skills"
+          title={<span className="text-text">What I build <span className="bg-gradient-to-r from-yellow-400 to-yellow-300 bg-clip-text text-transparent">with.</span></span>}
+          subtitle="Pick a group, then a skill, to see where I used it."
+        />
 
-        <div 
-          ref={containerRef}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          className="relative mt-12"
-        >
-          {/* Base Layer */}
-          <SkillGrid />
+        <div className="mt-10 grid gap-8 lg:grid-cols-[320px_1fr] lg:gap-14">
+          <nav aria-label="Skill groups" className="flex gap-3 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
+            {skillGroups.map((g, i) => {
+              const active = i === groupIndex;
+              return (
+                <button
+                  key={g.category}
+                  type="button"
+                  onClick={() => selectGroup(i)}
+                  aria-current={active}
+                  className={`relative shrink-0 rounded-xl px-4 py-3 text-left transition-colors lg:px-5 lg:py-4 ${active ? "text-text" : "text-slate-400 hover:text-slate-300"}`}
+                >
+                  {active && (
+                    <motion.span layoutId="skill-active" className="absolute inset-0 rounded-xl border border-slate-400/30 bg-slate-400/10" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                  )}
+                  <span className="relative flex items-baseline gap-3">
+                    <span className="font-mono text-xs text-yellow-400">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="whitespace-nowrap font-serif text-xl lg:text-3xl">{g.category}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
 
-          {/* Spotlight Layer */}
-          {isHoverable && (
-            <div 
-              className="absolute inset-0 z-10"
-              style={{
-                maskImage: `radial-gradient(circle 260px at ${mousePosition.x}px ${mousePosition.y}px, white 20%, transparent 100%)`,
-                WebkitMaskImage: `radial-gradient(circle 260px at ${mousePosition.x}px ${mousePosition.y}px, white 20%, transparent 100%)`,
-              }}
-            >
-              <SkillGrid isSpotlight />
-            </div>
-          )}
-        </div>
-      </div>
+          <div
+            ref={paneRef}
+            onPointerMove={onPointerMove}
+            className="group relative min-h-[360px] overflow-hidden rounded-3xl border border-slate-400/20 bg-[#1e242c]/65 p-6 md:p-10"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              style={{ background: "radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(203,213,225,0.07), transparent 65%)" }}
+            />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={groupIndex}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="relative"
+              >
+                <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-slate-300">{group.blurb}</p>
+                <div className="flex flex-wrap gap-x-8 gap-y-3">
+                  {group.items.map((s, i) => {
+                    const active = i === skillIndex;
+                    return (
+                      <button
+                        key={s.name}
+                        type="button"
+                        onMouseEnter={() => setSkillIndex(i)}
+                        onFocus={() => setSkillIndex(i)}
+                        onClick={() => setSkillIndex(i)}
+                        aria-pressed={active}
+                        className={`border-b-2 pb-1 font-serif text-3xl transition-colors md:text-5xl ${active ? "border-yellow-400 text-text" : "border-transparent text-slate-400 hover:text-slate-300"}`}
+                      >
+                        {s.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            </AnimatePresence>
 
-      {/* Detail Panel - Fixed at bottom */}
-      <div className={`fixed bottom-0 left-0 right-0 z-50 transition-transform duration-300 ${activeSkill ? "translate-y-0" : "translate-y-full"}`}>
-        <div className="mx-auto max-w-6xl border-t border-white/10 bg-[#0a0f0d]/95 px-5 py-4 backdrop-blur-md">
-          <div className="flex items-center gap-4">
-            <span className="font-mono text-xs uppercase tracking-widest text-white/50">Used in</span>
-            <div className="flex flex-wrap gap-2">
-              {activeSkill && getProjectsForSkill(activeSkill).length > 0 ? (
-                getProjectsForSkill(activeSkill).map(p => (
-                  <span key={p} className="rounded border border-emerald-400/30 bg-emerald-400/10 px-2 py-1 text-xs text-emerald-400">{p}</span>
-                ))
-              ) : (
-                <span className="text-sm text-white/40">No visible projects yet</span>
-              )}
+            <div className="relative mt-10 border-t border-slate-400/20 pt-5" aria-live="polite">
+              <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-slate-300">{skill.name} &middot; used in</p>
+              <div className="flex flex-wrap gap-2">
+                {places.length > 0 ? (
+                  places.map((p) => (
+                    <span key={p} className="rounded-full border border-slate-400/30 bg-slate-400/10 px-3 py-1 text-sm text-slate-200">{p}</span>
+                  ))
+                ) : (
+                  <span className="text-sm text-slate-300">Everyday tooling</span>
+                )}
+              </div>
             </div>
           </div>
         </div>

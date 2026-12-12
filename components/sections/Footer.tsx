@@ -25,19 +25,19 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="relative z-10 bg-gradient-to-t from-[#0a0f0d] to-transparent pt-16">
+      <footer className="relative z-10 bg-gradient-to-t from-[#14181f] to-transparent pt-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 pb-8 md:flex-row lg:px-8">
           <div className="flex flex-col items-center md:items-start gap-1">
-            <p className="text-sm font-medium text-white/80">
+            <p className="text-sm font-medium text-slate-300">
               © {new Date().getFullYear()} {siteConfig.name}
             </p>
-            <p className="text-xs text-white/60">
+            <p className="text-xs text-slate-300">
               Kathmandu, Nepal
             </p>
           </div>
           <div className="flex items-center gap-4">
             {socials.map(({ label, href, icon: Icon }) => (
-              <a key={label} href={href} target={label === "Email" ? undefined : "_blank"} rel={label === "Email" ? undefined : "noreferrer"} aria-label={label} className="text-white/50 transition-colors hover:text-emerald-400">
+              <a key={label} href={href} target={label === "Email" ? undefined : "_blank"} rel={label === "Email" ? undefined : "noreferrer"} aria-label={label} className="text-slate-400 transition-colors hover:text-white">
                 <Icon size={18} />
               </a>
             ))}
@@ -52,7 +52,7 @@ export default function Footer() {
           exit={{ opacity: 0, scale: 0.8 }} 
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} 
           aria-label="Back to top" 
-          className="fixed bottom-4 right-4 z-50 flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-[#0a0f0d]/80 text-white/50 backdrop-blur-md transition-colors hover:border-emerald-400/50 hover:text-emerald-400"
+          className="fixed bottom-4 right-4 z-50 flex h-8 w-8 items-center justify-center rounded-full border border-slate-400/20 bg-[#1e242c]/65 text-slate-400 backdrop-blur-md transition-colors hover:border-slate-300/50 hover:text-white"
         >
           <ArrowUp size={14} />
         </motion.button>

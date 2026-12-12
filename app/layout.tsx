@@ -16,7 +16,7 @@ const SITE_URL = "https://pallavkafle.com.np";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Pallav Kafle — MERN Developer & AI Enthusiast",
+    default: "Pallav Kafle | MERN Developer & AI Enthusiast",
     template: "%s · Pallav Kafle",
   },
   description:
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Pallav Kafle",
-    title: "Pallav Kafle — MERN Developer & AI Enthusiast",
+    title: "Pallav Kafle | MERN Developer & AI Enthusiast",
     description:
       "Computer Engineering student at Himalaya College of Engineering building full stack and AI-powered applications.",
     url: SITE_URL,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pallav Kafle — MERN Developer & AI Enthusiast",
+    title: "Pallav Kafle | MERN Developer & AI Enthusiast",
     description:
       "Computer Engineering student at Himalaya College of Engineering building full stack and AI-powered applications.",
     images: ["/og-image.png"],
@@ -61,9 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={`${inter.variable} ${serif.variable} ${mono.variable}`}>
       <body className="font-sans antialiased">
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-emerald-400 focus:px-4 focus:py-2 focus:text-black focus:font-semibold">
-  Skip to content
-</a>
+    
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

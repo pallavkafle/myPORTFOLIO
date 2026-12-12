@@ -1,248 +1,313 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, X, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { createPortal } from "react-dom";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { projects, type Project } from "@/lib/data/projects";
+import { projects, type Project, type ProjectFeature } from "@/lib/data/projects";
 
-export default function Projects() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const visibleProjects = projects.filter((p) => p.visible);
+const statusStyle: Record<ProjectFeature["status"], string> = {
+  Done: "border-slate-400/30 bg-slate-400/10 text-yellow-300",
+  "In progress": "border-amber-300/30 bg-amber-300/10 text-amber-200",
+  Planned: "border-slate-400/20 bg-white/5 text-slate-300",
+};
 
-  return (
-    <>
-      <section id="projects" className="relative z-10 mx-auto max-w-6xl px-5 py-16 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }}>
-          <SectionHeading
-            label="Work"
-            title={<span className="text-text">Selected <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">work.</span></span>}
-            subtitle="Three projects: what they do, and how I built them."
-          />
-        </motion.div>
+function Gallery({ project, size }: { project: Project; size: "row" | "modal" }) {
+  const { images } = project;
+  const isPhone = project.type === "Mobile app";
+  const [index, setIndex] = useState(0);
+  const count = images.length;
 
-        <div className="mt-16 flex flex-col gap-[96px]">
-          {visibleProjects.map((project, index) => {
-            const isEven = index % 2 === 0;
-            return (
-              <motion.div
-                key={project.slug}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.6 }}
-                className={`flex flex-col gap-8 lg:items-center lg:gap-12 ${isEven ? "lg:flex-row" : "lg:flex-row-reverse"}`}
-              >
-                <div className="flex-1 max-w-[520px] space-y-4">
-                  <div className="flex items-center gap-3">
-                    <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 font-mono text-xs text-emerald-400">{project.status}</span>
-                    <span className="font-mono text-xs uppercase tracking-widest text-white/50">{project.type}</span>
-                  </div>
-                  <h3 className="text-3xl font-serif text-text md:text-4xl">{project.title}</h3>
-                  <p className="text-base leading-relaxed text-white/70 line-clamp-2">{project.summary}</p>
-                  
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {project.stack.map((item) => (
-                      <span key={item} className="rounded border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/60">{item}</span>
-                    ))}
-                  </div>
+  const frame = isPhone
+    ? size === "row"
+      ? "h-[420px] aspect-[9/19.5]"
+      : "h-[min(58vh,520px)] aspect-[9/19.5]"
+    : "aspect-[16/10] w-full";
 
-                  <div className="pt-4">
-                    <button onClick={() => setSelectedProject(project)} className="group inline-flex items-center gap-2 text-sm font-medium text-text transition-colors hover:text-emerald-400">
-                      View case study
-                      <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex-1 w-full">
-                  <ProjectCarousel project={project} />
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </section>
-
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-    </>
-  );
-}
-
-function ProjectCarousel({ project }: { project: Project }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const isMobile = project.type === "Mobile app";
-  
-  if (project.images.length === 0) {
+  if (count === 0) {
     return (
-      <div className={`relative mx-auto flex items-center justify-center rounded-2xl border border-white/10 bg-[#0a0f0d] ${isMobile ? "aspect-[9/19] max-w-[240px]" : "aspect-video w-full max-w-[600px]"}`}>
-        {isMobile && <div className="absolute top-0 left-1/2 h-5 w-24 -translate-x-1/2 rounded-b-xl bg-white/10" />}
-        <span className="font-mono text-xs text-white/30">Screenshot coming</span>
+      <div className={`mx-auto flex items-center justify-center rounded-2xl border border-dashed border-slate-400/20 text-sm text-slate-400 ${isPhone ? "h-[420px] aspect-[9/19.5]" : "aspect-[16/10] w-full"}`}>
+        Screenshots coming
       </div>
     );
   }
 
+  const go = (step: number) => setIndex((i) => (i + step + count) % count);
+  const current = images[index];
+  const sizes = isPhone ? "260px" : size === "row" ? "(min-width:1024px) 560px, 92vw" : "(min-width:1024px) 440px, 90vw";
+
   return (
-    <div className="relative">
-      <div className={`relative mx-auto overflow-hidden rounded-2xl border border-white/10 bg-[#0a0f0d] ${isMobile ? "aspect-[9/19] max-w-[240px]" : "aspect-video w-full max-w-[600px]"}`}>
-        {isMobile && <div className="absolute top-0 left-1/2 z-10 h-5 w-24 -translate-x-1/2 rounded-b-xl bg-white/10" />}
-        <Image src={project.images[currentIndex]} alt={project.title} fill className="object-cover" />
+    <div className="flex flex-col items-center gap-4">
+      <div className={`relative mx-auto overflow-hidden bg-[#14181f] ${frame} ${isPhone ? "rounded-[2rem] border-[6px] border-slate-400/20" : "rounded-2xl border border-slate-400/20"}`}>
+        {!isPhone && (
+          <div className="absolute inset-x-0 top-0 z-10 flex h-6 items-center gap-1.5 border-b border-slate-400/20 bg-[#14181f] px-3" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-white/20" />
+          </div>
+        )}
+        <Image key={current.src} src={current.src} alt={current.alt} fill sizes={sizes} className={`object-contain ${isPhone ? "" : "pt-6"}`} />
+        {count > 1 && (
+          <>
+            <button type="button" onClick={() => go(-1)} aria-label="Previous screenshot" className="absolute left-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-slate-200 hover:text-black">
+              <ChevronLeft size={18} />
+            </button>
+            <button type="button" onClick={() => go(1)} aria-label="Next screenshot" className="absolute right-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-slate-200 hover:text-black">
+              <ChevronRight size={18} />
+            </button>
+          </>
+        )}
       </div>
-      
-      {project.images.length > 1 && (
-        <div className="flex justify-center gap-2 mt-4">
-          <button onClick={() => setCurrentIndex((i) => i > 0 ? i - 1 : project.images.length - 1)} className="p-1 text-white/50 hover:text-white"><ChevronLeft size={16} /></button>
-          {project.images.map((_, i) => (
-            <div key={i} className={`h-1.5 w-1.5 rounded-full ${i === currentIndex ? "bg-emerald-400" : "bg-white/20"}`} />
+
+      <p className="font-mono text-xs text-slate-300" aria-live="polite">
+        {index + 1} / {count} <span className="sr-only">{current.alt}</span>
+      </p>
+
+      {size === "modal" && count > 1 && (
+        <div className="flex max-w-full gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]">
+          {images.map((image, i) => (
+            <button
+              key={image.src}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Show screenshot ${i + 1}: ${image.alt}`}
+              aria-current={i === index}
+              className={`relative shrink-0 overflow-hidden rounded-md border ${isPhone ? "h-16 w-8" : "h-10 w-16"} ${i === index ? "border-yellow-400" : "border-slate-400/20 opacity-60 hover:opacity-100"}`}
+            >
+              <Image src={image.src} alt="" fill sizes="64px" className="object-cover" />
+            </button>
           ))}
-          <button onClick={() => setCurrentIndex((i) => i < project.images.length - 1 ? i + 1 : 0)} className="p-1 text-white/50 hover:text-white"><ChevronRight size={16} /></button>
         </div>
       )}
     </div>
   );
 }
 
-function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
-  const modalRef = useRef<HTMLDivElement>(null);
-  const [activeTab, setActiveTab] = useState<"overview" | "behaves">("overview");
+function Block({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.25em] text-yellow-400">{title}</h3>
+      <div className="text-sm leading-relaxed text-slate-300 md:text-base">{children}</div>
+    </div>
+  );
+}
+
+function Modal({ project, onClose }: { project: Project; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const [tab, setTab] = useState<"build" | "behaves">("build");
 
   useEffect(() => {
-    if (!project) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", handleKeyDown); };
-  }, [project, onClose]);
+    dialogRef.current?.focus();
 
-  if (!project) return null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const nodes = dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      previous?.focus();
+    };
+  }, [onClose]);
 
   return (
-    <AnimatePresence>
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 px-4 py-8 backdrop-blur-md">
-        <motion.div
-          ref={modalRef}
-          onClick={(e) => e.stopPropagation()}
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.95 }}
-          className="relative max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-[#0a0f0d] shadow-2xl flex flex-col"
-        >
-          <div className="flex items-center justify-between border-b border-white/10 bg-[#0a0f0d] p-6 z-10 sticky top-0">
-            <div>
-              <p className="font-mono text-xs tracking-widest text-emerald-400 uppercase">{project.type} • {project.status}</p>
-              <h3 className="mt-1 font-serif text-3xl text-text md:text-4xl">{project.title}</h3>
-            </div>
-            <button onClick={onClose} className="rounded-full border border-white/10 bg-white/5 p-2 text-white/70 hover:text-white" aria-label="Close modal">
-              <X size={20} />
-            </button>
+    <motion.div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-3 sm:p-6"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <motion.div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-title"
+        tabIndex={-1}
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 24 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className="relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-3xl border border-slate-400/20 bg-[#14181f] outline-none [scrollbar-width:thin]"
+      >
+        <div className="sticky top-0 z-30 flex items-start justify-between gap-4 border-b border-slate-400/20 bg-[#14181f]/95 px-6 py-5 backdrop-blur">
+          <div>
+            <p className="mb-1 font-mono text-xs uppercase tracking-widest text-slate-300">
+              {project.status} &middot; {project.type}
+            </p>
+            <h2 id="project-title" className="font-serif text-3xl text-text md:text-4xl">{project.title}</h2>
           </div>
+          <button type="button" onClick={onClose} aria-label="Close case study" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-400/20 text-slate-300 transition hover:bg-white/10">
+            <X size={18} />
+          </button>
+        </div>
 
-          <div className="overflow-y-auto p-6 md:p-8 scrollbar-thin scrollbar-thumb-white/20">
-            <div className="grid gap-12 lg:grid-cols-[1fr_350px]">
-              <div className="space-y-8">
-                <div>
-                  <h4 className="mb-3 font-mono text-xs tracking-widest text-gold uppercase">Overview</h4>
-                  <p className="text-sm leading-relaxed text-white/80">{project.summary}</p>
-                </div>
-                <div>
-                  <h4 className="mb-3 font-mono text-xs tracking-widest text-gold uppercase">The Problem</h4>
-                  <p className="text-sm leading-relaxed text-white/80">{project.problem}</p>
-                </div>
-                <div>
-                  <h4 className="mb-3 font-mono text-xs tracking-widest text-gold uppercase">What I Built</h4>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    {project.features.map(f => (
-                      <div key={f.name} className="rounded-xl border border-white/10 bg-white/5 p-4">
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="font-semibold text-text">{f.name}</span>
-                          <span className={`rounded px-2 py-0.5 text-[10px] font-mono uppercase ${f.status === "Done" ? "bg-emerald-400/10 text-emerald-400" : f.status === "In progress" ? "bg-gold/10 text-gold" : "bg-white/10 text-white/50"}`}>{f.status}</span>
-                        </div>
-                        <p className="text-xs text-white/60">{f.what}</p>
-                        <p className="text-xs text-white/40 mt-1">{f.how}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                
-                <div className="flex border-b border-white/10 gap-6">
-                  <button onClick={() => setActiveTab("overview")} className={`pb-2 text-sm font-medium transition-colors ${activeTab === "overview" ? "text-white border-b-2 border-emerald-400" : "text-white/50 hover:text-white"}`}>Details</button>
-                  <button onClick={() => setActiveTab("behaves")} className={`pb-2 text-sm font-medium transition-colors ${activeTab === "behaves" ? "text-white border-b-2 border-emerald-400" : "text-white/50 hover:text-white"}`}>How it behaves</button>
-                </div>
+        <div className="grid gap-10 p-6 lg:grid-cols-[1.1fr_0.9fr] lg:p-8">
+          <div className="space-y-8">
+            <Block title="Overview">{project.summary}</Block>
+            <Block title="The problem">{project.problem}</Block>
+            <Block title="My part">{project.myPart}</Block>
+            {project.learned && <Block title="What I learned">{project.learned}</Block>}
 
-                {activeTab === "overview" ? (
-                  <div className="space-y-6">
-                    <div>
-                      <h4 className="mb-2 font-mono text-xs tracking-widest text-gold uppercase">My Part</h4>
-                      <p className="text-sm text-white/80">{project.myPart}</p>
-                    </div>
-                    <div>
-                      <h4 className="mb-2 font-mono text-xs tracking-widest text-gold uppercase">What I Learned</h4>
-                      <p className="text-sm text-white/80">{project.learned}</p>
-                    </div>
-                    {project.credits && (
-                      <div>
-                        <h4 className="mb-2 font-mono text-xs tracking-widest text-gold uppercase">Credits</h4>
-                        <p className="text-sm text-white/60">{project.credits}</p>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="space-y-6">
-                    <div>
-                      <h4 className="mb-2 font-mono text-xs tracking-widest text-emerald-400 uppercase">Code vs AI</h4>
-                      <p className="text-sm text-white/80">{project.behaves.codeVsAi}</p>
-                    </div>
-                    <div>
-                      <h4 className="mb-2 font-mono text-xs tracking-widest text-emerald-400 uppercase">Failure Modes</h4>
-                      <p className="text-sm text-white/80">{project.behaves.failure}</p>
-                    </div>
-                    <div>
-                      <h4 className="mb-2 font-mono text-xs tracking-widest text-emerald-400 uppercase">Trade-offs</h4>
-                      <p className="text-sm text-white/80">{project.behaves.tradeoff}</p>
-                    </div>
-                  </div>
-                )}
+            <div>
+              <div className="mb-5 flex gap-2" role="group" aria-label="Case study sections">
+                {([["build", "What I built"], ["behaves", "How it behaves"]] as const).map(([key, label]) => (
+                  <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className={`rounded-full border px-4 py-1.5 text-sm transition ${tab === key ? "border-yellow-400 bg-slate-400/10 text-yellow-300" : "border-slate-400/20 text-slate-300 hover:text-white"}`}>
+                    {label}
+                  </button>
+                ))}
               </div>
 
-              <div className="space-y-8">
-                {project.images.length > 0 && (
-                  <div className="space-y-3">
-                    <h4 className="font-mono text-xs tracking-widest text-white/50 uppercase">Gallery</h4>
-                    <div className="flex flex-col gap-3">
-                      {project.images.map((img, i) => (
-                        <div key={i} className={`relative overflow-hidden rounded-lg border border-white/10 ${project.type === "Mobile app" ? "aspect-[9/19] max-h-[400px]" : "aspect-video"}`}>
-                          <Image src={img} alt={`Shot ${i+1}`} fill className="object-cover" />
-                        </div>
+              {tab === "build" ? (
+                <div className="space-y-6">
+                  <ul className="divide-y divide-slate-700/60 border-y border-slate-700/60">
+                    {project.features.map((f) => (
+                      <li key={f.name} className="py-4">
+                        <h4 className="font-semibold text-slate-50">{f.name}</h4>
+                        <p className="mt-1 text-sm leading-relaxed text-slate-300">{f.what}</p>
+                        <p className="mt-1 text-sm italic text-slate-400">How: {f.how}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <Block title="How it is built">
+                    <div className="flex flex-wrap gap-2">
+                      {project.stack.map((s) => (
+                        <span key={s} className="rounded-md border border-slate-400/20 bg-white/5 px-2.5 py-1 text-xs text-slate-300">{s}</span>
                       ))}
                     </div>
-                  </div>
-                )}
-
-                <div className="space-y-4 pt-4">
-                  {project.repo && (
-                    <a href={project.repo} target="_blank" rel="noreferrer" className="flex w-full items-center justify-center gap-2 rounded-lg bg-white/5 py-3 text-sm text-white hover:bg-white/10 transition-colors">
-                      <ExternalLink size={16} /> GitHub Repository
-                    </a>
-                  )}
-                  {project.liveDemo && (
-                    <a href={project.liveDemo} target="_blank" rel="noreferrer" className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-400 py-3 text-sm font-semibold text-black hover:bg-emerald-300 transition-colors">
-                      <ExternalLink size={16} /> Live Demo
-                    </a>
-                  )}
-                  {!project.repo && !project.liveDemo && (
-                    <div className="rounded-lg border border-white/10 bg-white/5 p-4 text-center">
-                      <p className="text-xs text-white/50">Links not available yet</p>
-                    </div>
+                  </Block>
+                  {project.limits.length > 0 && (
+                    <Block title="Limits">
+                      <ul className="list-disc space-y-1 pl-5">
+                        {project.limits.map((l) => (<li key={l}>{l}</li>))}
+                      </ul>
+                    </Block>
                   )}
                 </div>
-              </div>
+              ) : (
+                <div className="space-y-6">
+                  <Block title="Code vs AI">{project.behaves.codeVsAi}</Block>
+                  <Block title="When it fails">{project.behaves.failure}</Block>
+                  <Block title="Trade-off">{project.behaves.tradeoff}</Block>
+                </div>
+              )}
             </div>
+
+            {project.credits && <p className="text-sm text-slate-300">{project.credits}</p>}
+
+            {(project.repo || project.liveDemo) && (
+              <div className="flex flex-wrap gap-3 border-t border-slate-400/20 pt-6">
+                {project.repo && (
+                  <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-slate-400/20 px-5 py-2.5 text-sm text-text transition hover:bg-white/10">
+                    GitHub <ArrowUpRight size={16} />
+                  </a>
+                )}
+                {project.liveDemo && (
+                  <a href={project.liveDemo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-yellow-300">
+                    Live demo <ArrowUpRight size={16} />
+                  </a>
+                )}
+              </div>
+            )}
           </div>
-        </motion.div>
+
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Gallery project={project} size="modal" />
+          </div>
+        </div>
       </motion.div>
-    </AnimatePresence>
+    </motion.div>
+  );
+}
+
+function Row({ project, index, onOpen }: { project: Project; index: number; onOpen: (p: Project) => void }) {
+  const flip = index % 2 === 1;
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
+    >
+      <div className={flip ? "lg:order-2" : ""}>
+        <Gallery project={project} size="row" />
+      </div>
+      <div>
+        <div className="mb-4 flex items-center gap-3">
+          <span className="rounded-full border border-slate-400/30 bg-slate-400/10 px-3 py-1 font-mono text-xs text-yellow-200">{project.status}</span>
+          <span className="font-mono text-xs uppercase tracking-widest text-slate-300">{project.type}</span>
+        </div>
+        <h3 className="font-serif text-4xl text-text md:text-5xl">{project.title}</h3>
+        <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300">{project.tagline}</p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          {project.stack.map((s) => (
+            <span key={s} className="rounded-md border border-slate-400/20 bg-white/5 px-2.5 py-1 text-xs text-slate-300">{s}</span>
+          ))}
+        </div>
+        <div className="mt-7 flex flex-wrap items-center gap-5">
+          <button type="button" onClick={() => onOpen(project)} className="group inline-flex items-center gap-2 text-sm font-medium text-text">
+            <span className="border-b border-white/40 pb-0.5 transition-colors group-hover:border-slate-300/50 group-hover:text-white">View case study</span>
+            <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </button>
+          {project.repo && (
+            <a href={project.repo} target="_blank" rel="noreferrer" className="text-sm text-slate-300 underline underline-offset-4 hover:text-white">GitHub</a>
+          )}
+          {project.liveDemo && (
+            <a href={project.liveDemo} target="_blank" rel="noreferrer" className="text-sm text-yellow-300 underline underline-offset-4 hover:text-white">Live demo</a>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+export default function Projects() {
+  const [active, setActive] = useState<Project | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const close = useCallback(() => setActive(null), []);
+  const visible = projects.filter((p) => p.visible);
+  const words = ["Zero", "One", "Two", "Three", "Four", "Five", "Six"];
+  const countWord = words[visible.length] ?? String(visible.length);
+
+  return (
+    <section id="projects" className="relative z-10 px-5 py-16 lg:px-8">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          label="Work"
+          title={<span className="text-text">Selected <span className="bg-gradient-to-r from-yellow-400 to-yellow-300 bg-clip-text text-transparent">work.</span></span>}
+          subtitle={`${countWord} project${visible.length === 1 ? "" : "s"}: what they do, and how I built them.`}
+        />
+        <div className="mt-12 flex flex-col gap-24">
+          {visible.map((project, i) => (
+            <Row key={project.slug} project={project} index={i} onOpen={setActive} />
+          ))}
+        </div>
+      </div>
+      {mounted && createPortal(<AnimatePresence>{active && <Modal key={active.slug} project={active} onClose={close} />}</AnimatePresence>, document.body)}
+    </section>
   );
 }
