@@ -104,7 +104,7 @@ export default function Journey() {
                 {item.description && <p className="mt-2 text-sm text-slate-400">{item.description}</p>}
 
                 {/* Big Certificate Image */}
-                {item.type === "certificate" && (
+                {item.type === "certificate" && item.image && (
                   <div className="mt-8 w-full aspect-[4/3] overflow-hidden rounded-xl border border-slate-400/20 bg-white/5 flex items-center justify-center relative">
                     {item.image ? (
                       <Image src={item.image} alt={item.title} fill className="object-cover" />
@@ -147,7 +147,7 @@ export default function Journey() {
                 <p className="text-base text-slate-300">{item.provider}</p>
                 {item.description && <p className="text-sm text-slate-400">{item.description}</p>}
                 
-                {item.type === "certificate" && (
+                {item.type === "certificate" && item.image && (
                   <div className="mt-4 w-full aspect-[4/3] overflow-hidden rounded-xl border border-slate-400/20 bg-white/5 flex items-center justify-center relative">
                     {item.image ? (
                       <Image src={item.image} alt={item.title} fill className="object-cover" />

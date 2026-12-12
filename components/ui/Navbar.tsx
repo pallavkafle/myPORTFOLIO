@@ -43,7 +43,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+      <header className="fixed inset-x-0 top-4 z-[70] flex justify-center px-4">
         <motion.nav
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: hidden ? -100 : 0, opacity: hidden ? 0 : 1 }}
@@ -82,7 +82,7 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-7 bg-[#14181f]/95 backdrop-blur-lg lg:hidden"
+            className="fixed inset-0 z-[65] flex flex-col items-center justify-center gap-7 bg-[#14181f]/95 backdrop-blur-lg lg:hidden"
           >
             {navLinks.map((link) => (
               <Link key={link.name} href={link.href} onClick={() => setMenuOpen(false)} className="font-serif text-3xl text-slate-300 transition-colors hover:text-white">
