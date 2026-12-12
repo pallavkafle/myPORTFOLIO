@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :focus-visible {
-  outline: 2px solid #34d399;
+  outline: 2px solid #FACC15;
   outline-offset: 2px;
 }
 :root {
-  --bg: #0a0f0d;
+  --bg: #14181f;
   --bg-elevated: rgba(255, 255, 255, 0.05);
-  --text: #f5f1e8;
-  --emerald: #2d5d4f;
+  --text: #F8FAFC;
+  --emerald: #FACC15;
   color-scheme: dark;
 }
 

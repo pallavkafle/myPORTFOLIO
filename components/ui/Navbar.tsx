@@ -48,28 +48,28 @@ export default function Navbar() {
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: hidden ? -100 : 0, opacity: hidden ? 0 : 1 }}
           transition={{ duration: 0.35, ease: "easeInOut" }}
-          className="flex w-full max-w-5xl items-center justify-between rounded-full border border-white/10 bg-[#0a0f0d]/90 px-6 py-3 shadow-lg backdrop-blur-md"
+          className="flex w-full max-w-5xl items-center justify-between rounded-full border border-slate-400/20 bg-[#14181f]/90 px-6 py-3 shadow-lg backdrop-blur-md"
         >
-          <Link href="/" className="font-serif text-xl tracking-tight text-text transition-colors hover:text-emerald-400">
+          <Link href="/" className="font-serif text-xl tracking-tight text-text transition-colors hover:text-white">
             Pallav Kafle.
           </Link>
 
           <div className="hidden items-center gap-5 lg:flex">
             {navLinks.map((link) => (
-              <Link key={link.name} href={link.href} className="text-sm font-medium text-white/70 transition-colors hover:text-white">
+              <Link key={link.name} href={link.href} className="text-sm font-medium text-slate-300 transition-colors hover:text-white">
                 {link.name}
               </Link>
             ))}
-            <Link href="/resume" className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-sm font-medium text-emerald-400 transition-all hover:bg-emerald-400/20">
+            <Link href="/resume" className="rounded-full border border-slate-400/30 bg-slate-400/10 px-4 py-1.5 text-sm font-medium text-yellow-400 transition-all hover:bg-slate-400/15">
               Resume
             </Link>
           </div>
 
           <div className="flex items-center gap-4 lg:hidden">
-            <Link href="/resume" className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-400">
+            <Link href="/resume" className="rounded-full border border-slate-400/30 bg-slate-400/10 px-3 py-1 text-xs font-medium text-yellow-400">
               Resume
             </Link>
-            <button type="button" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-label="Toggle menu" className="text-white/70 hover:text-white">
+            <button type="button" onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-label="Toggle menu" className="text-slate-300 hover:text-white">
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
@@ -82,14 +82,14 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-7 bg-[#0a0f0d]/95 backdrop-blur-lg lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-7 bg-[#14181f]/95 backdrop-blur-lg lg:hidden"
           >
             {navLinks.map((link) => (
-              <Link key={link.name} href={link.href} onClick={() => setMenuOpen(false)} className="font-serif text-3xl text-white/80 transition-colors hover:text-emerald-400">
+              <Link key={link.name} href={link.href} onClick={() => setMenuOpen(false)} className="font-serif text-3xl text-slate-300 transition-colors hover:text-white">
                 {link.name}
               </Link>
             ))}
-            <Link href="/resume" onClick={() => setMenuOpen(false)} className="mt-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-6 py-2 text-emerald-400">
+            <Link href="/resume" onClick={() => setMenuOpen(false)} className="mt-2 rounded-full border border-slate-400/30 bg-slate-400/10 px-6 py-2 text-yellow-400">
               Resume
             </Link>
           </motion.div>

@@ -18,21 +18,21 @@ export default function About() {
         >
           <SectionHeading
             label="About"
-            title={<span className="text-text">A little <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">about me.</span></span>}
+            title={<span className="text-text">A little <span className="bg-gradient-to-r from-yellow-400 to-yellow-300 bg-clip-text text-transparent">about me.</span></span>}
           />
           
-          <div className="mt-8 space-y-4 border-l border-white/10 pl-6">
+          <div className="mt-8 space-y-4 border-l border-slate-400/20 pl-6">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-white/50">Location</p>
-              <p className="text-sm text-white/80">Kathmandu, Nepal</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-slate-400">Location</p>
+              <p className="text-sm text-slate-300">Kathmandu, Nepal</p>
             </div>
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-white/50">Education</p>
-              <p className="text-sm text-white/80">Himalaya College of Engineering</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-slate-400">Education</p>
+              <p className="text-sm text-slate-300">Himalaya College of Engineering</p>
             </div>
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-white/50">Currently Building</p>
-              <p className="text-sm text-emerald-400">TaskSight</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-slate-400">Currently Building</p>
+              <p className="text-sm text-yellow-400">TaskSight</p>
             </div>
           </div>
         </motion.div>
@@ -43,7 +43,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="space-y-8 text-base leading-relaxed text-white/80 md:text-lg"
+          className="space-y-8 text-base leading-relaxed text-slate-300 md:text-lg"
         >
           <p>
             I&apos;m a computer engineering student at Himalaya College of Engineering in Kathmandu. I chose this field because technology fascinates me, and I enjoy making things.

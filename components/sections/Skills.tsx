@@ -39,7 +39,7 @@ export default function Skills() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Skills"
-          title={<span className="text-text">What I build <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">with.</span></span>}
+          title={<span className="text-text">What I build <span className="bg-gradient-to-r from-yellow-400 to-yellow-300 bg-clip-text text-transparent">with.</span></span>}
           subtitle="Pick a group, then a skill, to see where I used it."
         />
 
@@ -53,13 +53,13 @@ export default function Skills() {
                   type="button"
                   onClick={() => selectGroup(i)}
                   aria-current={active}
-                  className={`relative shrink-0 rounded-xl px-4 py-3 text-left transition-colors lg:px-5 lg:py-4 ${active ? "text-text" : "text-white/45 hover:text-white/80"}`}
+                  className={`relative shrink-0 rounded-xl px-4 py-3 text-left transition-colors lg:px-5 lg:py-4 ${active ? "text-text" : "text-slate-400 hover:text-slate-300"}`}
                 >
                   {active && (
-                    <motion.span layoutId="skill-active" className="absolute inset-0 rounded-xl border border-emerald-400/30 bg-emerald-400/[0.07]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                    <motion.span layoutId="skill-active" className="absolute inset-0 rounded-xl border border-slate-400/30 bg-slate-400/10" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
                   )}
                   <span className="relative flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-emerald-400">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-xs text-yellow-400">{String(i + 1).padStart(2, "0")}</span>
                     <span className="whitespace-nowrap font-serif text-xl lg:text-3xl">{g.category}</span>
                   </span>
                 </button>
@@ -70,12 +70,12 @@ export default function Skills() {
           <div
             ref={paneRef}
             onPointerMove={onPointerMove}
-            className="group relative min-h-[360px] overflow-hidden rounded-3xl border border-white/10 bg-[#0a0f0d]/70 p-6 md:p-10"
+            className="group relative min-h-[360px] overflow-hidden rounded-3xl border border-slate-400/20 bg-[#1e242c]/65 p-6 md:p-10"
           >
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              style={{ background: "radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(52,211,153,0.14), transparent 65%)" }}
+              style={{ background: "radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(203,213,225,0.07), transparent 65%)" }}
             />
             <AnimatePresence mode="wait">
               <motion.div
@@ -86,7 +86,7 @@ export default function Skills() {
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="relative"
               >
-                <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-white/60">{group.blurb}</p>
+                <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-slate-300">{group.blurb}</p>
                 <div className="flex flex-wrap gap-x-8 gap-y-3">
                   {group.items.map((s, i) => {
                     const active = i === skillIndex;
@@ -98,7 +98,7 @@ export default function Skills() {
                         onFocus={() => setSkillIndex(i)}
                         onClick={() => setSkillIndex(i)}
                         aria-pressed={active}
-                        className={`border-b-2 pb-1 font-serif text-3xl transition-colors md:text-5xl ${active ? "border-emerald-400 text-text" : "border-transparent text-white/45 hover:text-white/80"}`}
+                        className={`border-b-2 pb-1 font-serif text-3xl transition-colors md:text-5xl ${active ? "border-yellow-400 text-text" : "border-transparent text-slate-400 hover:text-slate-300"}`}
                       >
                         {s.name}
                       </button>
@@ -108,15 +108,15 @@ export default function Skills() {
               </motion.div>
             </AnimatePresence>
 
-            <div className="relative mt-10 border-t border-white/10 pt-5" aria-live="polite">
-              <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-white/60">{skill.name} &middot; used in</p>
+            <div className="relative mt-10 border-t border-slate-400/20 pt-5" aria-live="polite">
+              <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-slate-300">{skill.name} &middot; used in</p>
               <div className="flex flex-wrap gap-2">
                 {places.length > 0 ? (
                   places.map((p) => (
-                    <span key={p} className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-sm text-emerald-200">{p}</span>
+                    <span key={p} className="rounded-full border border-slate-400/30 bg-slate-400/10 px-3 py-1 text-sm text-slate-200">{p}</span>
                   ))
                 ) : (
-                  <span className="text-sm text-white/60">Everyday tooling</span>
+                  <span className="text-sm text-slate-300">Everyday tooling</span>
                 )}
               </div>
             </div>

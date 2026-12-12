@@ -18,8 +18,8 @@ export default function SectionHeading({ label, title, subtitle, className = "" 
   return (
     <div ref={ref} className={`mb-8 max-w-2xl ${className}`}>
       <div className="mb-4 flex items-center gap-3">
-        <div className="h-px w-8 bg-emerald-400" />
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.3em] text-emerald-400">
+        <div className="h-px w-8 bg-yellow-400" />
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.3em] text-yellow-400">
           {label}
         </p>
         <div className="h-px flex-1 bg-white/5" />
@@ -37,7 +37,7 @@ export default function SectionHeading({ label, title, subtitle, className = "" 
       </div>
       
       {subtitle && (
-        <p className="mt-4 max-w-xl text-sm text-white/70 md:text-base">{subtitle}</p>
+        <p className="mt-4 max-w-xl text-sm text-slate-300 md:text-base">{subtitle}</p>
       )}
     </div>
   );

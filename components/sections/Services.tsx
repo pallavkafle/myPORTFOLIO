@@ -18,10 +18,10 @@ export default function Services() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Services"
-          title={<span className="text-text">What I can <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">build for you.</span></span>}
+          title={<span className="text-text">What I can <span className="bg-gradient-to-r from-yellow-400 to-yellow-300 bg-clip-text text-transparent">build for you.</span></span>}
           subtitle="I take freelance work. Here is what I can help with."
         />
-        <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
+        <ul className="mt-10 divide-y divide-slate-400/20 border-y border-slate-400/20">
           {services.map((s, i) => (
             <motion.li
               key={s.title}
@@ -31,9 +31,9 @@ export default function Services() {
               transition={{ duration: 0.5, delay: i * 0.05 }}
               className="group grid gap-2 py-6 transition-all duration-300 hover:pl-3 md:grid-cols-[70px_1fr_1.2fr] md:items-baseline md:gap-8"
             >
-              <span className="font-mono text-xs text-emerald-400">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="font-serif text-2xl text-text transition-colors group-hover:text-emerald-300 md:text-3xl">{s.title}</h3>
-              <p className="text-sm leading-relaxed text-white/75 md:text-base">{s.text}</p>
+              <span className="font-mono text-xs text-yellow-400">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="font-serif text-2xl text-text transition-colors group-hover:text-white md:text-3xl">{s.title}</h3>
+              <p className="text-sm leading-relaxed text-slate-300 md:text-base">{s.text}</p>
             </motion.li>
           ))}
         </ul>

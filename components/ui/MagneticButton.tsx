@@ -10,7 +10,7 @@ type Props = {
   disabled?: boolean;
   onClick?: () => void;
   shape?: "circle" | "pill";
-  variant?: "solid" | "outline";
+  variant?: "solid" | "outline"; // kept so existing call sites still compile; both are yellow CTAs now
   strength?: number;
   className?: string;
 };
@@ -22,8 +22,7 @@ export default function MagneticButton({
   disabled,
   onClick,
   shape = "pill",
-  variant = "outline",
-  strength = 0.22,
+  strength = 0.15,
   className = "",
 }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -32,10 +31,10 @@ export default function MagneticButton({
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 70, mass: 0.35 });
-  const sy = useSpring(y, { stiffness: 220, damping: 70, mass: 0.35 });
-  const tx = useTransform(sx, (v) => v * 0.18);
-  const ty = useTransform(sy, (v) => v * 0.18);
+  const sx = useSpring(x, { stiffness: 220, damping: 22, mass: 0.35 });
+  const sy = useSpring(y, { stiffness: 220, damping: 22, mass: 0.35 });
+  const tx = useTransform(sx, (v) => v * 0.12);
+  const ty = useTransform(sy, (v) => v * 0.12);
 
   useEffect(() => {
     setEnabled(window.matchMedia("(pointer: fine)").matches && !reduced);
@@ -73,22 +72,15 @@ export default function MagneticButton({
   }, [enabled, strength, x, y]);
 
   const shapeCls = shape === "circle" ? "h-[140px] w-[140px] rounded-full" : "rounded-full px-7 py-3.5";
-  const variantCls =
-    variant === "solid"
-      ? "bg-text text-background"
-      : "border border-white/25 text-text hover:border-transparent focus-visible:border-transparent";
-  const fillCls = variant === "solid" ? "bg-emerald-400" : "bg-text";
-  const textCls = variant === "solid" ? "" : "group-hover:text-background group-focus-visible:text-background";
-
-  const cls = `group relative inline-flex items-center justify-center overflow-hidden text-sm font-semibold transition-colors duration-500 motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 disabled:opacity-50 ${shapeCls} ${variantCls} ${className}`;
+  const cls = `group relative isolate inline-flex items-center justify-center overflow-hidden bg-yellow-400 text-sm font-semibold text-[#0F172A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-200 disabled:opacity-50 ${shapeCls} ${className}`;
 
   const inner = (
     <>
       <span
         aria-hidden="true"
-        className={`absolute inset-0 translate-y-[101%] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none ${fillCls}`}
+        className="absolute inset-0 translate-y-[101%] bg-slate-50 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:translate-y-0 group-focus-visible:translate-y-0 motion-reduce:transition-none"
       />
-      <motion.span style={{ x: enabled ? tx : 0, y: enabled ? ty : 0 }} className={`relative z-10 transition-colors duration-500 motion-reduce:transition-none ${textCls}`}>
+      <motion.span style={{ x: enabled ? tx : 0, y: enabled ? ty : 0 }} className="relative z-10">
         {children}
       </motion.span>
     </>
@@ -96,13 +88,13 @@ export default function MagneticButton({
 
   const motionProps = {
     style: { x: enabled ? sx : 0, y: enabled ? sy : 0 },
-    whileHover: { scale: enabled ? 1.015 : 1 },
+    whileHover: { scale: enabled ? 1.02 : 1 },
     whileTap: { scale: 0.96 },
     className: cls,
   };
 
   return (
-    <div ref={wrapRef} className="inline-flex">
+    <div ref={wrapRef} className="relative isolate z-0 inline-flex">
       {href ? (
         <motion.a href={href} {...motionProps}>{inner}</motion.a>
       ) : (

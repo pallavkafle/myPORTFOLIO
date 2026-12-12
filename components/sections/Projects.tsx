@@ -8,9 +8,9 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { projects, type Project, type ProjectFeature } from "@/lib/data/projects";
 
 const statusStyle: Record<ProjectFeature["status"], string> = {
-  Done: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
+  Done: "border-slate-400/30 bg-slate-400/10 text-yellow-300",
   "In progress": "border-amber-300/30 bg-amber-300/10 text-amber-200",
-  Planned: "border-white/20 bg-white/5 text-white/70",
+  Planned: "border-slate-400/20 bg-white/5 text-slate-300",
 };
 
 function Gallery({ project, size }: { project: Project; size: "row" | "modal" }) {
@@ -27,7 +27,7 @@ function Gallery({ project, size }: { project: Project; size: "row" | "modal" })
 
   if (count === 0) {
     return (
-      <div className={`mx-auto flex items-center justify-center rounded-2xl border border-dashed border-white/15 text-sm text-white/50 ${isPhone ? "h-[420px] aspect-[9/19.5]" : "aspect-[16/10] w-full"}`}>
+      <div className={`mx-auto flex items-center justify-center rounded-2xl border border-dashed border-slate-400/20 text-sm text-slate-400 ${isPhone ? "h-[420px] aspect-[9/19.5]" : "aspect-[16/10] w-full"}`}>
         Screenshots coming
       </div>
     );
@@ -39,9 +39,9 @@ function Gallery({ project, size }: { project: Project; size: "row" | "modal" })
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className={`relative mx-auto overflow-hidden bg-[#070b09] ${frame} ${isPhone ? "rounded-[2rem] border-[6px] border-white/10" : "rounded-2xl border border-white/10"}`}>
+      <div className={`relative mx-auto overflow-hidden bg-[#14181f] ${frame} ${isPhone ? "rounded-[2rem] border-[6px] border-slate-400/20" : "rounded-2xl border border-slate-400/20"}`}>
         {!isPhone && (
-          <div className="absolute inset-x-0 top-0 z-10 flex h-6 items-center gap-1.5 border-b border-white/10 bg-[#0a0f0d] px-3" aria-hidden="true">
+          <div className="absolute inset-x-0 top-0 z-10 flex h-6 items-center gap-1.5 border-b border-slate-400/20 bg-[#14181f] px-3" aria-hidden="true">
             <span className="h-2 w-2 rounded-full bg-white/20" />
             <span className="h-2 w-2 rounded-full bg-white/20" />
             <span className="h-2 w-2 rounded-full bg-white/20" />
@@ -50,17 +50,17 @@ function Gallery({ project, size }: { project: Project; size: "row" | "modal" })
         <Image key={current.src} src={current.src} alt={current.alt} fill sizes={sizes} className={`object-contain ${isPhone ? "" : "pt-6"}`} />
         {count > 1 && (
           <>
-            <button type="button" onClick={() => go(-1)} aria-label="Previous screenshot" className="absolute left-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-emerald-400 hover:text-black">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous screenshot" className="absolute left-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-slate-200 hover:text-black">
               <ChevronLeft size={18} />
             </button>
-            <button type="button" onClick={() => go(1)} aria-label="Next screenshot" className="absolute right-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-emerald-400 hover:text-black">
+            <button type="button" onClick={() => go(1)} aria-label="Next screenshot" className="absolute right-2 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-slate-200 hover:text-black">
               <ChevronRight size={18} />
             </button>
           </>
         )}
       </div>
 
-      <p className="font-mono text-xs text-white/60" aria-live="polite">
+      <p className="font-mono text-xs text-slate-300" aria-live="polite">
         {index + 1} / {count} <span className="sr-only">{current.alt}</span>
       </p>
 
@@ -73,7 +73,7 @@ function Gallery({ project, size }: { project: Project; size: "row" | "modal" })
               onClick={() => setIndex(i)}
               aria-label={`Show screenshot ${i + 1}: ${image.alt}`}
               aria-current={i === index}
-              className={`relative shrink-0 overflow-hidden rounded-md border ${isPhone ? "h-16 w-8" : "h-10 w-16"} ${i === index ? "border-emerald-400" : "border-white/15 opacity-60 hover:opacity-100"}`}
+              className={`relative shrink-0 overflow-hidden rounded-md border ${isPhone ? "h-16 w-8" : "h-10 w-16"} ${i === index ? "border-yellow-400" : "border-slate-400/20 opacity-60 hover:opacity-100"}`}
             >
               <Image src={image.src} alt="" fill sizes="64px" className="object-cover" />
             </button>
@@ -87,8 +87,8 @@ function Gallery({ project, size }: { project: Project; size: "row" | "modal" })
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.25em] text-emerald-400">{title}</h3>
-      <div className="text-sm leading-relaxed text-white/80 md:text-base">{children}</div>
+      <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.25em] text-yellow-400">{title}</h3>
+      <div className="text-sm leading-relaxed text-slate-300 md:text-base">{children}</div>
     </div>
   );
 }
@@ -149,16 +149,16 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 24 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-3xl border border-white/10 bg-[#0a0f0d] outline-none [scrollbar-width:thin]"
+        className="relative max-h-[92vh] w-full max-w-6xl overflow-y-auto rounded-3xl border border-slate-400/20 bg-[#14181f] outline-none [scrollbar-width:thin]"
       >
-        <div className="sticky top-0 z-30 flex items-start justify-between gap-4 border-b border-white/10 bg-[#0a0f0d]/95 px-6 py-5 backdrop-blur">
+        <div className="sticky top-0 z-30 flex items-start justify-between gap-4 border-b border-slate-400/20 bg-[#14181f]/95 px-6 py-5 backdrop-blur">
           <div>
-            <p className="mb-1 font-mono text-xs uppercase tracking-widest text-white/60">
+            <p className="mb-1 font-mono text-xs uppercase tracking-widest text-slate-300">
               {project.status} &middot; {project.type}
             </p>
             <h2 id="project-title" className="font-serif text-3xl text-text md:text-4xl">{project.title}</h2>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close case study" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/80 transition hover:bg-white/10">
+          <button type="button" onClick={onClose} aria-label="Close case study" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-400/20 text-slate-300 transition hover:bg-white/10">
             <X size={18} />
           </button>
         </div>
@@ -173,7 +173,7 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
             <div>
               <div className="mb-5 flex gap-2" role="group" aria-label="Case study sections">
                 {([["build", "What I built"], ["behaves", "How it behaves"]] as const).map(([key, label]) => (
-                  <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className={`rounded-full border px-4 py-1.5 text-sm transition ${tab === key ? "border-emerald-400 bg-emerald-400/10 text-emerald-300" : "border-white/15 text-white/70 hover:text-white"}`}>
+                  <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className={`rounded-full border px-4 py-1.5 text-sm transition ${tab === key ? "border-yellow-400 bg-slate-400/10 text-yellow-300" : "border-slate-400/20 text-slate-300 hover:text-white"}`}>
                     {label}
                   </button>
                 ))}
@@ -183,20 +183,20 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
                 <div className="space-y-6">
                   <ul className="grid gap-3">
                     {project.features.map((f) => (
-                      <li key={f.name} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                      <li key={f.name} className="rounded-2xl border border-slate-400/20 bg-white/[0.03] p-4">
                         <div className="mb-1 flex items-center justify-between gap-3">
                           <h4 className="font-medium text-text">{f.name}</h4>
                           <span className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${statusStyle[f.status]}`}>{f.status}</span>
                         </div>
-                        <p className="text-sm text-white/80">{f.what}</p>
-                        <p className="mt-1 text-sm text-white/60"><span className="text-white/80">How:</span> {f.how}</p>
+                        <p className="text-sm text-slate-300">{f.what}</p>
+                        <p className="mt-1 text-sm text-slate-300"><span className="text-slate-300">How:</span> {f.how}</p>
                       </li>
                     ))}
                   </ul>
                   <Block title="How it is built">
                     <div className="flex flex-wrap gap-2">
                       {project.stack.map((s) => (
-                        <span key={s} className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white/80">{s}</span>
+                        <span key={s} className="rounded-md border border-slate-400/20 bg-white/5 px-2.5 py-1 text-xs text-slate-300">{s}</span>
                       ))}
                     </div>
                   </Block>
@@ -217,17 +217,17 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
               )}
             </div>
 
-            {project.credits && <p className="text-sm text-white/60">{project.credits}</p>}
+            {project.credits && <p className="text-sm text-slate-300">{project.credits}</p>}
 
             {(project.repo || project.liveDemo) && (
-              <div className="flex flex-wrap gap-3 border-t border-white/10 pt-6">
+              <div className="flex flex-wrap gap-3 border-t border-slate-400/20 pt-6">
                 {project.repo && (
-                  <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm text-text transition hover:bg-white/10">
+                  <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-slate-400/20 px-5 py-2.5 text-sm text-text transition hover:bg-white/10">
                     GitHub <ArrowUpRight size={16} />
                   </a>
                 )}
                 {project.liveDemo && (
-                  <a href={project.liveDemo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-emerald-300">
+                  <a href={project.liveDemo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-yellow-300">
                     Live demo <ArrowUpRight size={16} />
                   </a>
                 )}
@@ -259,26 +259,26 @@ function Row({ project, index, onOpen }: { project: Project; index: number; onOp
       </div>
       <div>
         <div className="mb-4 flex items-center gap-3">
-          <span className="rounded-full border border-emerald-400/40 bg-emerald-400/15 px-3 py-1 font-mono text-xs text-emerald-200">{project.status}</span>
-          <span className="font-mono text-xs uppercase tracking-widest text-white/60">{project.type}</span>
+          <span className="rounded-full border border-slate-400/30 bg-slate-400/10 px-3 py-1 font-mono text-xs text-yellow-200">{project.status}</span>
+          <span className="font-mono text-xs uppercase tracking-widest text-slate-300">{project.type}</span>
         </div>
         <h3 className="font-serif text-4xl text-text md:text-5xl">{project.title}</h3>
-        <p className="mt-4 max-w-lg text-base leading-relaxed text-white/80">{project.tagline}</p>
+        <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300">{project.tagline}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {project.stack.map((s) => (
-            <span key={s} className="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-white/80">{s}</span>
+            <span key={s} className="rounded-md border border-slate-400/20 bg-white/5 px-2.5 py-1 text-xs text-slate-300">{s}</span>
           ))}
         </div>
         <div className="mt-7 flex flex-wrap items-center gap-5">
           <button type="button" onClick={() => onOpen(project)} className="group inline-flex items-center gap-2 text-sm font-medium text-text">
-            <span className="border-b border-white/40 pb-0.5 transition-colors group-hover:border-emerald-400 group-hover:text-emerald-300">View case study</span>
+            <span className="border-b border-white/40 pb-0.5 transition-colors group-hover:border-slate-300/50 group-hover:text-white">View case study</span>
             <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </button>
           {project.repo && (
-            <a href={project.repo} target="_blank" rel="noreferrer" className="text-sm text-white/60 underline underline-offset-4 hover:text-white">GitHub</a>
+            <a href={project.repo} target="_blank" rel="noreferrer" className="text-sm text-slate-300 underline underline-offset-4 hover:text-white">GitHub</a>
           )}
           {project.liveDemo && (
-            <a href={project.liveDemo} target="_blank" rel="noreferrer" className="text-sm text-emerald-300 underline underline-offset-4 hover:text-emerald-200">Live demo</a>
+            <a href={project.liveDemo} target="_blank" rel="noreferrer" className="text-sm text-yellow-300 underline underline-offset-4 hover:text-white">Live demo</a>
           )}
         </div>
       </div>
@@ -298,7 +298,7 @@ export default function Projects() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           label="Work"
-          title={<span className="text-text">Selected <span className="bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">work.</span></span>}
+          title={<span className="text-text">Selected <span className="bg-gradient-to-r from-yellow-400 to-yellow-300 bg-clip-text text-transparent">work.</span></span>}
           subtitle={`${countWord} project${visible.length === 1 ? "" : "s"}: what they do, and how I built them.`}
         />
         <div className="mt-12 flex flex-col gap-24">

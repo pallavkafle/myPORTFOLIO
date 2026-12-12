@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function SiteBackground() {
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-[#0a0f0d]">
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#14181f]">
       <Image
         src="/images/background.webp"
         alt=""
@@ -14,11 +14,10 @@ export default function SiteBackground() {
         sizes="100vw"
         className="object-cover object-[center_30%]"
       />
-      {/* Left-to-right gradient for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0a0f0d]/95 via-[#0a0f0d]/70 to-[#0a0f0d]/40" />
-      
-      {/* Top and bottom fades to blend into the page */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0f0d]/80 via-transparent to-[#0a0f0d]" />
+      {/* Cool neutral slate overlay, keeps the peaks crisp */}
+      <div className="absolute inset-0 bg-[#14181F]/75" />
+      {/* Soft fade at the bottom so the footer blends in */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#14181F]/85" />
     </div>
   );
 }

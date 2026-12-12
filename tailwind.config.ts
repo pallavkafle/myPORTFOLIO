@@ -11,12 +11,12 @@ const config: Config = {
         xs: "2px"
       },
       colors: {
-        background: "#0a0f0d",
-        secondary: "#1a1f1c",
+        background: "#14181f",
+        secondary: "#1e242c",
         card: "rgba(255,255,255,0.05)",
-        accent: "#2d5d4f",
-        gold: "#e8d48a",
-        text: "#f5f1e8"
+        accent: "#FACC15",
+        gold: "#FACC15",
+        text: "#F8FAFC"
       },
             fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
