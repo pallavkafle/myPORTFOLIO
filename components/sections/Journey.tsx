@@ -13,7 +13,7 @@ const journeyItems = [
     title: "B.E. Computer Engineering",
     provider: "Himalaya College of Engineering, TU",
     date: "Expected 2084 B.S.",
-    description: "Present",
+    description: "Studying computer engineering at Tribhuvan University in Kathmandu. My final-year project is TrailMind, an Android trek planner built with a team of four. Alongside college I completed MERN Stack and Generative AI & LLM training, and I am building TaskSight on my own.",
     link: null,
     image: null,
   },
@@ -22,20 +22,20 @@ const journeyItems = [
     type: "certificate",
     title: "MERN Stack",
     provider: "Broadway Infosys",
-    date: "Completed",
-    description: "45 hours. Comprehensive full-stack training.",
-    link: null,
-    image: null,
+    date: "Jun - Jul 2025",
+    description: "45 hours. Certificate No. B9035930.",
+    link: "https://verify.broadwayinfosys.com",
+    image: "/images/certs/mern-stack.webp",
   },
   {
     id: "gen-ai-cert",
     type: "certificate",
-    title: "Generative AI & LLMs",
+    title: "Generative AI & LLM",
     provider: "Broadway Infosys",
-    date: "Completed",
-    description: "45 hours. Deep dive into generative models.",
-    link: null,
-    image: null,
+    date: "Jun - Jul 2026",
+    description: "45 hours. Certificate No. B96321000.",
+    link: "https://verify.broadwayinfosys.com",
+    image: "/images/certs/generative-ai-llm.webp",
   },
   // ==========================================
   // TO ADD A NEW CERTIFICATE LATER:
@@ -105,9 +105,9 @@ export default function Journey() {
 
                 {/* Big Certificate Image */}
                 {item.type === "certificate" && item.image && (
-                  <div className="mt-8 w-full aspect-[4/3] overflow-hidden rounded-xl border border-slate-400/20 bg-white/5 flex items-center justify-center relative">
+                  <div className="mt-8 w-full aspect-[1.414/1] overflow-hidden rounded-xl border border-slate-400/20 bg-white/5 flex items-center justify-center relative">
                     {item.image ? (
-                      <Image src={item.image} alt={item.title} fill className="object-cover" />
+                      <Image src={item.image} alt={`${item.title} certificate`} fill sizes="(min-width: 768px) 360px, 90vw" className="object-contain" />
                     ) : (
                       <span className="font-mono text-sm text-slate-500">Certificate image coming soon</span>
                     )}
@@ -148,9 +148,9 @@ export default function Journey() {
                 {item.description && <p className="text-sm text-slate-400">{item.description}</p>}
                 
                 {item.type === "certificate" && item.image && (
-                  <div className="mt-4 w-full aspect-[4/3] overflow-hidden rounded-xl border border-slate-400/20 bg-white/5 flex items-center justify-center relative">
+                  <div className="mt-4 w-full aspect-[1.414/1] overflow-hidden rounded-xl border border-slate-400/20 bg-white/5 flex items-center justify-center relative">
                     {item.image ? (
-                      <Image src={item.image} alt={item.title} fill className="object-cover" />
+                      <Image src={item.image} alt={`${item.title} certificate`} fill sizes="(min-width: 768px) 360px, 90vw" className="object-contain" />
                     ) : (
                       <span className="font-mono text-xs text-slate-500">Certificate image coming soon</span>
                     )}
